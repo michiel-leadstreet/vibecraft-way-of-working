@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VibeCraft</title>
-<meta name="claude:search" content="A landing page for VibeCraft with an interactive street of how a new HubSpot website project runs with VibeCraft. Seven stations, from brand onboarding and design in Claude Design to modules, optional content creation, pages and go live, sit on coloured lines by role. Click a station or ride the line to open its station sign with what happens, who does it, the skills used and open points; filter by role; jump from a skill to its stations. Also called a process map, workflow explorer or way-of-working page.">
+<meta name="claude:search" content="A landing page for VibeCraft with an interactive street of how a new HubSpot website project runs with VibeCraft. Seven stations, from brand onboarding and design in Claude Code to modules, optional content creation, pages and go live, sit on coloured lines by role. Click a station or ride the line to open its station sign with what happens, who does it, the skills used and open points; filter by role; jump from a skill to its stations. Also called a process map, workflow explorer or way-of-working page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <style>
@@ -683,8 +683,8 @@ h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
       future: ['Onboarding app', 'An onboarding app shows the shared components (buttons, cards, typography and more) in the new brand. The designer asks for changes until they are right.'],
       skills: ['brand-onboarding'], needs: ['Supabase access'] },
     { n: 2, name: 'Design', c: 'd', who: ['Designer'], roles: ['designer'], ill: 'art',
-      body: ['The brand also becomes a design system in Claude: its colours, type and components, ready to design with.', 'The designer uses it in Claude Design to create designs for the web pages the project needs. Figma is no longer part of the process.'],
-      needs: ['Claude Design'], open: ['How the brand\'s design system is made available to the designer in Claude Design.'] },
+      body: ['The brand also becomes a design system in Claude: its colours, type and components, ready to design with.', 'The designer uses it in Claude Code to create designs for the web pages the project needs. Figma is no longer part of the process.'],
+      needs: ['Claude Code'], open: ['How the brand\'s design system is made available to the designer in Claude Code.'] },
     { n: 3, name: 'New project', c: 'v', who: ['Developer'], roles: ['developer'], ill: 'term',
       body: ['The developer runs one VibeCraft command, the scaffold, which sets up the client\'s complete project in about a minute. A few connections to GitHub, and to Vercel when the site has an API, are still made by hand.'],
       two: [['The scaffold does', 'ok', ['Creates the project as one repository with the HubSpot theme in it', 'Puts in the component library and the client\'s brand, with Tailwind already set up for it', 'Sets up the site\'s languages', 'Sets up linting and formatting, checked automatically before every commit', 'Adds the GitHub automations: checks on every change, and deploys to staging and production', 'Adds the Claude skills and project instructions', 'Installs all dependencies and runs a health check, then lists anything still to do', 'Optional: adds a small API for serverless functions']],
@@ -1014,8 +1014,8 @@ h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
     ],
     [
       ['The brand becomes a design system', 'The brand also becomes a design system in Claude: its colours, type and components, ready to design with.',
-        `<div class="col">${D('fromL', .1, '<span class="tok"><i style="background:#d02329"></i>colours</span>')}${D('fromL', .3, '<span class="tok"><b>Aa</b>type</span>')}${D('fromL', .5, '<span class="tok"><i style="border-radius:3px;background:#33475b"></i>components</span>')}</div>${AR(.8)}${D('pop', 1, '<div class="card dsys"><div class="lbl" style="text-align:left;margin:0 0 8px">Design system in Claude Design</div><div class="sw"><i style="background:#d02329"></i><i style="background:#33475b"></i><i style="background:#f5c842"></i><i style="background:#e5e5e5"></i><span class="aa">Aa</span></div><div class="row"><span class="btn2">Button</span><span class="bdg">Badge</span></div></div>')}`],
-      ['Design the pages', 'The designer uses it in Claude Design to create designs for the pages the project needs. Figma is no longer part of the process.',
+        `<div class="col">${D('fromL', .1, '<span class="tok"><i style="background:#d02329"></i>colours</span>')}${D('fromL', .3, '<span class="tok"><b>Aa</b>type</span>')}${D('fromL', .5, '<span class="tok"><i style="border-radius:3px;background:#33475b"></i>components</span>')}</div>${AR(.8)}${D('pop', 1, '<div class="card dsys"><div class="lbl" style="text-align:left;margin:0 0 8px">Design system in Claude Code</div><div class="sw"><i style="background:#d02329"></i><i style="background:#33475b"></i><i style="background:#f5c842"></i><i style="background:#e5e5e5"></i><span class="aa">Aa</span></div><div class="row"><span class="btn2">Button</span><span class="bdg">Badge</span></div></div>')}`],
+      ['Design the pages', 'The designer uses it in Claude Code to create designs for the pages the project needs. Figma is no longer part of the process.',
         `${D('fromL', .1, '<div class="bub you" style="max-width:170px">A homepage with a hero, three services and a call to action</div>')}${AR(.6)}${D('fly', .8, ILL.art, '--fx:0;--fy:40px')}${D('fly', 1.2, ILL.art, '--fx:0;--fy:40px')}`]
     ],
     [
