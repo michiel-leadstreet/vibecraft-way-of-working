@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The VibeCraft way of working</title>
+<title>VibeCraft</title>
 <meta name="claude:search" content="A landing page for VibeCraft with an interactive street of how a new HubSpot website project runs with VibeCraft. Seven stations, from brand onboarding and design in Claude Design to modules, optional content creation, pages and go live, sit on coloured lines by role. Click a station or ride the line to open its station sign with what happens, who does it, the skills used and open points; filter by role; jump from a skill to its stations. Also called a process map, workflow explorer or way-of-working page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
 <style>
 /* VOICE work, for managers: calm and clear, with one playful working object, in the Leadstreet design system
    IDEA a metro network board: the project is a line, each step a station with its own station sign; a train rides it
@@ -526,20 +526,62 @@ footer.band{padding-block:28px}
 @keyframes cardDown{to{transform:translateY(11px) scale(.96);opacity:0}}
 @keyframes cardRise{from{transform:translateY(11px) scale(.96);filter:brightness(1.4)}}
 @keyframes cardIn{from{transform:translate(-120%,-30px) rotate(-12deg);opacity:0}}
+
+/* ===== leadstreet brand guide layer ===== */
+:root{--bg:light-dark(#fafafa,#111c2b);--bg2:light-dark(#eeeeee,#1e2c3d);--panel:light-dark(#ffffff,#2b3c4e);--ink:light-dark(#231f20,#f3f4f6);--soft:light-dark(#525252,#b0bcca);--rule:light-dark(#e5e5e5,#33475b)}
+body{font:300 17px/1.6 Archivo,system-ui,sans-serif}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+h1,.hero h1{font-size:60px;line-height:64px;letter-spacing:-.25px}
+h2{font-size:52px;line-height:60px;letter-spacing:-.25px;margin-bottom:0}
+h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
+.intro{font-size:20px;line-height:30px;color:var(--soft);margin-top:24px;max-width:768px}
+.hero .lead{font-size:20px;line-height:30px;color:#fafafa;margin-top:24px}
+.voice{font-family:inherit;font-style:normal;font-weight:inherit}
+/* pill buttons: red on light, yellow on dark */
+.cta{border-radius:999px;min-height:56px;padding:0 24px;font-size:18px;font-weight:600;box-shadow:none}
+.cta:hover{transform:none;background:#b91c21}
+.cta.sm{min-height:48px;padding:0 20px;font-size:16px}
+.hero .cta:not(.ghost),.finale .cta:not(.ghost){background:#f5c842;color:#231f20}
+.hero .cta:not(.ghost):hover,.finale .cta:not(.ghost):hover{background:#fcd34d}
+.cta.ghost{border:1px solid #fafafa;color:#fafafa}
+.ctas{margin-top:32px;gap:16px}
+/* blue hero: top-to-bottom gradient with the fading grid */
+.hero{background:linear-gradient(#33475b,#111c2b)}
+.hero::before,.board::before{background:linear-gradient(to right,rgb(250 250 250/20%) 1px,transparent 1px),linear-gradient(to bottom,rgb(250 250 250/20%) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);opacity:.5}
+.board::before{opacity:.35}
+.board{background:linear-gradient(#33475b,#1e2c3d)}
+#skills{background:var(--bg2)}
+.finale{background:linear-gradient(45deg,#111c2b,#33475b)}
+/* round and soft: 16px cards, 24px big blocks, no coloured edges */
+.part,.lk,.cmd{border-radius:16px}
+.sign,.lplayer{border-radius:24px}
+.lstage,.sign .lstage,.stk i{border-radius:16px}
+.plate::after,.plate.o::after{display:none}
+.popen{border-left:0;border-radius:12px;background:#ffffff14}
+.openbox{border-left:1px solid #fde68a;border-radius:12px}
+.todo,.todo{border-top:1px solid var(--rule)}
+.part.res{background:linear-gradient(45deg,#111c2b,#33475b);border-color:transparent}
+.lk[aria-selected=true]{background:#33475b;border-color:#33475b}
+.plate h3{font-weight:700}
+.sign .lcap h4{font-weight:700}
+.pnum{font-weight:700}
+.plt{font-weight:700;border-radius:8px}
+.finale h2+p{margin-top:24px}
+@media(max-width:760px){h1,.hero h1{font-size:40px;line-height:44px}h2{font-size:36px;line-height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="hero">
   <nav class="topnav wrap" aria-label="Page">
-    <a class="brand" href="#" data-to="top"><span><b>VibeCraft</b><small>by Leadstreet</small></span></a>
+    <a class="brand" href="#" data-to="top"><span><b>VibeCraft</b><small>by leadstreet</small></span></a>
     <div class="links"><a href="#what" data-to="what">What it does</a><a href="#street" data-to="street">The street</a><a href="#skills" data-to="skills">Skills</a><a href="#open" data-to="open">Still open</a></div>
     <button class="cta sm" data-drive>Take a drive</button>
   </nav>
   <div class="wrap herogrid">
     <div class="herotext">
-      <h1>Every client site, built on the same street.</h1>
-      <p class="lead">VibeCraft sets up the client's brand, project and AI skills, so every HubSpot site is built the Leadstreet way.</p>
+      <h1>Every client site, built on the same <em>street</em></h1>
+      <p class="lead">VibeCraft sets up the client's brand, project and AI skills, so every HubSpot site is built the leadstreet way.</p>
       <div class="ctas"><button class="cta" data-drive>Take a drive</button><a class="cta ghost" href="#what" data-to="what">How it works</a></div>
     </div>
   </div>
@@ -549,15 +591,15 @@ footer.band{padding-block:28px}
   <div class="wrap">
 
     <h2>Not a design system. The tool that makes them.</h2>
-    <p class="intro">VibeCraft is Leadstreet's tool for building HubSpot websites fast. It creates a design system for each client, sets up the client's project, and brings the AI skills needed to build the site.</p>
+    <p class="intro">VibeCraft is leadstreet's tool for building HubSpot websites fast. It creates a design system for each client, sets up the client's project, and brings the AI skills needed to build the site.</p>
     <div class="eq">
       <div class="part"><h3>Design systems, fast</h3><p>Each client's colours, fonts, spacing and other style choices, applied to a set of basic UI components (buttons, cards, typography and more) that are already built and tested. Designers set it up with Claude.</p></div>
       <span class="op" aria-hidden="true">+</span>
       <div class="part"><h3>Project setup</h3><p>One command sets up a new client project: the HubSpot theme with the client's design system in it, automatic checks and deploys, ready to build on. It keeps the components and brand up to date later.</p></div>
       <span class="op" aria-hidden="true">+</span>
-      <div class="part"><h3>AI skills</h3><p>Playbooks that let Claude do the repetitive parts of building a HubSpot website the Leadstreet way, every time.</p></div>
+      <div class="part"><h3>AI skills</h3><p>Playbooks that let Claude do the repetitive parts of building a HubSpot website the leadstreet way, every time.</p></div>
       <span class="op" aria-hidden="true">=</span>
-      <div class="part res"><h3>A client site</h3><p>In the client's own brand, built the same way as every other Leadstreet site, and easy to keep up to date.</p></div>
+      <div class="part res"><h3>A client site</h3><p>In the client's own brand, built the same way as every other leadstreet site, and easy to keep up to date.</p></div>
     </div>
   </div>
 </section>
@@ -621,7 +663,7 @@ footer.band{padding-block:28px}
   </div>
 </section>
 
-<footer class="band"><div class="wrap foot"><span class="brand"><span><b>VibeCraft</b><small>by Leadstreet</small></span></span><span>The VibeCraft way of working · draft, December 2026</span></div></footer>
+<footer class="band"><div class="wrap foot"><span class="brand"><span><b>VibeCraft</b><small>by leadstreet</small></span></span><span>The VibeCraft way of working, draft of December 2026</span></div></footer>
 
 <script>
 {
@@ -664,7 +706,7 @@ footer.band{padding-block:28px}
   ];
   const K = [
     { id: 'brand-onboarding', t: 'Brand onboarding', p: 'Walks through every style choice for a new client (colours, spacing, sizes, corners, borders, shadows, fonts) one at a time and saves the brand in Supabase. It ends in a small onboarding app that shows the real components in the new brand, so the designer can ask for changes.', at: [1], tags: [['d', 'Designer']] },
-    { id: 'hubspot-cms-module', t: 'Module builder', p: 'Writes a new module (a hero, testimonials, a footer) or cleans up an existing one, the Leadstreet way. It holds the module conventions:', ul: ['the standard folder and files of a module', 'the fields editors fill in HubSpot', 'building from the shared UI components', 'translations, spacing, images and rich text', 'a usage note, so the page builder knows when to use the module'], p2: 'It ends by checking its work and listing what to check by hand.', at: [4], tags: [['a', 'Anyone building']] },
+    { id: 'hubspot-cms-module', t: 'Module builder', p: 'Writes a new module (a hero, testimonials, a footer) or cleans up an existing one, the leadstreet way. It holds the module conventions:', ul: ['the standard folder and files of a module', 'the fields editors fill in HubSpot', 'building from the shared UI components', 'translations, spacing, images and rich text', 'a usage note, so the page builder knows when to use the module'], p2: 'It ends by checking its work and listing what to check by hand.', at: [4], tags: [['a', 'Anyone building']] },
     { id: 'maikel', t: 'Code conventions', p: 'Michiel\'s own code conventions (the skill is named after his nickname), written down once so Claude doesn\'t have to be told again and again what code should look like. It covers:', ul: ['folder layout and file naming', 'how models, classes and functions are written, and readability rules', 'styling and translated interface text', 'the standard linting and formatting setup', 'framework, deployment and database defaults'], p2: 'Used while building, and by developers as the yardstick in reviews.', at: [3, 4], tags: [['a', 'Anyone building'], ['v', 'Developer review']] },
     { id: 'code-review', builtin: true, t: 'Code review', p: 'Reviews a branch or pull request for bugs and for broken project rules, and can post its findings as comments on the pull request. Developers run it, together with the code conventions, and fix what it finds themselves before merging.', at: [4], tags: [['v', 'Developer review']] },
     { id: 'module-catalogue', plan: true, t: 'Module catalogue', p: 'Planned. Builds and updates a catalogue of every module in the theme, which the client can review. Juaro has a proof of concept of the catalogue; the skill itself still needs to be created.', at: [4], tags: [['m', 'Planned'], ['m', 'Client review']] },
@@ -715,7 +757,7 @@ footer.band{padding-block:28px}
     step = j;
     const x = sl[j];
     sign.querySelector('.sscene').innerHTML = `<div class="scn">${scene(x[2])}</div>`;
-    sign.querySelector('.scap').innerHTML = `<span class="stepn">Stop ${cur + 1} · step ${j + 1} of ${sl.length}</span><h4>${x[0]}</h4><p>${x[1]}</p>`;
+    sign.querySelector('.scap').innerHTML = `<span class="stepn">Step ${j + 1} of ${sl.length}</span><h4>${x[0]}</h4><p>${x[1]}</p>`;
     sign.querySelectorAll('.stk i').forEach(c => { const k = +c.style.getPropertyValue('--k'); c.classList.toggle('gone', k > sl.length - 1 - j); });
     sign.querySelectorAll('.seg').forEach((g, k) => { g.className = 'seg' + (k < j ? ' done' : k === j ? ' now' : ''); });
     sign.querySelector('[data-sprev]').disabled = cur === 0 && j === 0;
@@ -737,7 +779,7 @@ footer.band{padding-block:28px}
   const fitSign = () => {
     const cap = sign.querySelector('.scap'), pl = sign.querySelector('.plate');
     if (!cap || !cap.clientWidth) return;
-    cap.style.minHeight = probeMax(cap, SL.flat().map(x => `<span class="stepn">Stop 1 · step 1 of 3</span><h4>${x[0]}</h4><p>${x[1]}</p>`)) + 'px';
+    cap.style.minHeight = probeMax(cap, SL.flat().map(x => `<span class="stepn">Step 1 of 3</span><h4>${x[0]}</h4><p>${x[1]}</p>`)) + 'px';
     pl.style.minHeight = '';
     fitW = sign.clientWidth;
   };
@@ -873,7 +915,7 @@ footer.band{padding-block:28px}
       sum: 'Sets up a new client brand with the designer, one style choice at a time, and saves it for every project.',
       slides: [
         ['Start from the brand\'s material', 'The designer shares what the client already has: a brand guide, the website, colour codes and fonts. Claude reads it all before proposing anything. Where there is no material, each choice becomes a question instead.',
-          `<div class="col">${D('fly', .1, '<div class="card">📘 Brand guide</div>', '--fx:-90px')}${D('fly', .35, '<div class="card">🌐 Website</div>', '--fx:-90px')}${D('fly', .6, '<div class="card mono">#d02329 · Archivo</div>', '--fx:-90px')}</div>${AR(.9)}${CL(1.1)}`],
+          `<div class="col">${D('fly', .1, '<div class="card">📘 Brand guide</div>', '--fx:-90px')}${D('fly', .35, '<div class="card">🌐 Website</div>', '--fx:-90px')}${D('fly', .6, '<div class="card mono">#d02329, Archivo</div>', '--fx:-90px')}</div>${AR(.9)}${CL(1.1)}`],
         ['One decision at a time', 'Claude goes through the style choices in a fixed order. Each one is proposed, shown and agreed before it moves on to the next.',
           `<div class="card list">${['Colours', 'Spacing and sizes', 'Corners', 'Borders', 'Shadows', 'Fonts and text styles'].map((t, i) => TICK(.2 + i * .4, t)).join('')}</div>`],
         ['See it, then change it', 'Every proposal lands in a live preview. The designer looks at it, asks for a change in plain words, and the preview updates.',
@@ -887,14 +929,14 @@ footer.band{padding-block:28px}
       ]
     },
     'hubspot-cms-module': {
-      sum: 'Builds a new module, or tidies up an existing one, the Leadstreet way.',
+      sum: 'Builds a new module, or tidies up an existing one, the leadstreet way.',
       slides: [
         ['Ask what the block needs', 'Someone asks for a new block, for example testimonials. Claude first asks what it shows, which parts editors can change, and when it should and shouldn\'t be used.',
           `<div class="col wide">${D('fromR', .1, '<div class="bub you">Add a testimonials block</div>')}${D('fromL', .7, '<div class="bub cl2"><b>A few questions first:</b><br>What does it show?<br>What can editors change?<br>When is it used, and when not?</div>')}</div>`],
         ['Built from the shared components', 'It builds the block from the existing building blocks (text, images, cards, buttons) instead of starting from scratch, so it looks right in every client\'s brand.',
           `<div class="col">${['Typography', 'Image', 'Card', 'Button'].map((t, i) => D('fromL', .1 + i * .15, `<span class="part2">${t}</span>`)).join('')}</div>${AR(.8)}<div class="card testi">${D('fly', 1, '<div class="q">“Our new site went live in weeks.”</div>', '--fx:-120px')}${D('fly', 1.3, '<div class="who"><i></i><span>Sample client<br><small>Marketing lead</small></span></div>', '--fx:-120px')}</div>`],
         ['Fields for the editor', 'It sets up the fields that editors fill in inside HubSpot. Translations, spacing, images and rich text are all handled the standard way.',
-          `<div class="card editor"><div class="lbl" style="text-align:left;margin:0 0 8px">HubSpot editor · Testimonials</div>${['Quote', 'Name', 'Role', 'Photo', 'Spacing'].map((t, i) => D('up', .2 + i * .3, `<div class="fld"><span>${t}</span><b class="an grow2" style="--d:${.4 + i * .3}s"></b></div>`)).join('')}</div>`],
+          `<div class="card editor"><div class="lbl" style="text-align:left;margin:0 0 8px">HubSpot editor: Testimonials</div>${['Quote', 'Name', 'Role', 'Photo', 'Spacing'].map((t, i) => D('up', .2 + i * .3, `<div class="fld"><span>${t}</span><b class="an grow2" style="--d:${.4 + i * .3}s"></b></div>`)).join('')}</div>`],
         ['A usage note for later', 'It writes down what the module is for, what it isn\'t for, and where it belongs on a page. The page builder reads this later to pick the right module.',
           `<div class="card note2b">${D('type', .1, '<b>Use for</b> customer quotes')}${D('type', .7, '<b>Not for</b> long case studies')}${D('type', 1.3, '<b>Placement</b> after the features')}</div>${AR(1.9)}${D('pop', 2.1, '<div class="card cat">📚 Module catalogue</div>')}`],
         ['Checks its own work', 'It checks the code and runs a real HubSpot build, fixes anything that fails, and then lists what a person still needs to check by hand.',
@@ -920,7 +962,7 @@ footer.band{padding-block:28px}
       sum: 'Comes with Claude Code: reviews a change for bugs and broken project rules.',
       slides: [
         ['A change comes in', 'A change to the theme arrives as a pull request: a list of every line that was added or removed.',
-          `<div class="card diff"><div class="lbl" style="text-align:left;margin:0 0 8px">Pull request · Add testimonials block</div>${[['+', 90], ['+', 70], ['-', 60], ['+', 80], ['+', 55], ['-', 75]].map(([s, w], i) => D('fromL', .1 + i * .15, `<div class="dl ${s === '+' ? 'add' : 'del'}"><i>${s}</i><span style="width:${w}%"></span></div>`)).join('')}</div>`],
+          `<div class="card diff"><div class="lbl" style="text-align:left;margin:0 0 8px">Pull request: Add testimonials block</div>${[['+', 90], ['+', 70], ['-', 60], ['+', 80], ['+', 55], ['-', 75]].map(([s, w], i) => D('fromL', .1 + i * .15, `<div class="dl ${s === '+' ? 'add' : 'del'}"><i>${s}</i><span style="width:${w}%"></span></div>`)).join('')}</div>`],
         ['Claude reads every line', 'The developer starts the review. Claude reads the whole change, looking for bugs and for lines that break the project\'s rules.',
           `<div class="card diff scan">${[['+', 90], ['+', 70], ['-', 60], ['+', 80], ['+', 55], ['-', 75]].map(([s, w], i) => `<div class="dl ${s === '+' ? 'add' : 'del'}${i === 1 || i === 4 ? ' an mark' : ''}" style="--d:${1 + i * .15}s"><i>${s}</i><span style="width:${w}%"></span></div>`).join('')}<div class="sweep an"></div></div>${CL(.1, 'Code review')}`],
         ['Findings as comments', 'What it finds is posted as comments on the exact lines of the pull request, so it\'s clear what to fix and where.',
@@ -972,7 +1014,7 @@ footer.band{padding-block:28px}
     ],
     [
       ['The brand becomes a design system', 'The brand also becomes a design system in Claude: its colours, type and components, ready to design with.',
-        `<div class="col">${D('fromL', .1, '<span class="tok"><i style="background:#d02329"></i>colours</span>')}${D('fromL', .3, '<span class="tok"><b>Aa</b>type</span>')}${D('fromL', .5, '<span class="tok"><i style="border-radius:3px;background:#33475b"></i>components</span>')}</div>${AR(.8)}${D('pop', 1, '<div class="card dsys"><div class="lbl" style="text-align:left;margin:0 0 8px">Design system · Claude Design</div><div class="sw"><i style="background:#d02329"></i><i style="background:#33475b"></i><i style="background:#f5c842"></i><i style="background:#e5e5e5"></i><span class="aa">Aa</span></div><div class="row"><span class="btn2">Button</span><span class="bdg">Badge</span></div></div>')}`],
+        `<div class="col">${D('fromL', .1, '<span class="tok"><i style="background:#d02329"></i>colours</span>')}${D('fromL', .3, '<span class="tok"><b>Aa</b>type</span>')}${D('fromL', .5, '<span class="tok"><i style="border-radius:3px;background:#33475b"></i>components</span>')}</div>${AR(.8)}${D('pop', 1, '<div class="card dsys"><div class="lbl" style="text-align:left;margin:0 0 8px">Design system in Claude Design</div><div class="sw"><i style="background:#d02329"></i><i style="background:#33475b"></i><i style="background:#f5c842"></i><i style="background:#e5e5e5"></i><span class="aa">Aa</span></div><div class="row"><span class="btn2">Button</span><span class="bdg">Badge</span></div></div>')}`],
       ['Design the pages', 'The designer uses it in Claude Design to create designs for the pages the project needs. Figma is no longer part of the process.',
         `${D('fromL', .1, '<div class="bub you" style="max-width:170px">A homepage with a hero, three services and a call to action</div>')}${AR(.6)}${D('fly', .8, ILL.art, '--fx:0;--fy:40px')}${D('fly', 1.2, ILL.art, '--fx:0;--fy:40px')}`]
     ],
@@ -1009,7 +1051,7 @@ footer.band{padding-block:28px}
     [
       ['Deploy to production', 'The finished theme is deployed to the client\'s production HubSpot account with the deploy automation the scaffold set up. There is no specific role for this.',
         `<div class="pipe">${D('pop', .1, '<span class="ps">Theme</span>')}${AR(.4)}${D('pop', .6, '<span class="ps">Checks <em>✓</em></span>')}${AR(.9)}${D('pop', 1.1, '<span class="ps">Staging <em>✓</em></span>')}${AR(1.4)}${D('pop', 1.6, '<span class="ps prod">Production</span>')}</div>`],
-      ['The site is live', 'And the site goes live, in the client\'s own brand, built the same way as every other Leadstreet site.',
+      ['The site is live', 'And the site goes live, in the client\'s own brand, built the same way as every other leadstreet site.',
         `${D('pop', .1, ILL.live, 'transform-origin:center')}${['#f5c842', '#d02329', '#b0bcca', '#33475b', '#f5c842', '#d02329'].map((c, i) => D('pop', .5 + i * .12, '', `position:absolute;left:${30 + i * 8}%;top:${i % 2 ? 22 : 70}%;width:10px;height:10px;border-radius:${i % 3 ? '50%' : '2px'};background:${c}`)).join('')}`]
     ]
   ];
