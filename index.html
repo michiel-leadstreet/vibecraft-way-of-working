@@ -551,7 +551,16 @@ h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
 .board::before{opacity:.35}
 .board{background:linear-gradient(#33475b,#1e2c3d)}
 #skills{background:var(--bg2)}
-.finale{background:linear-gradient(45deg,#111c2b,#33475b)}
+.finale{background:linear-gradient(#111c2b,#33475b)}
+/* one continuous dark page: every gradient starts and ends on its neighbour's colour */
+:root{color-scheme:dark}
+body{background:#111c2b}
+.hero{background:linear-gradient(#33475b,#111c2b)}
+#what{background:#111c2b}
+.board{background:linear-gradient(#111c2b,#33475b 45%,#1e2c3d)}
+#skills{background:#1e2c3d}
+#open{background:linear-gradient(#1e2c3d,#111c2b)}
+footer{background:#111c2b}
 /* round and soft: 16px cards, 24px big blocks, no coloured edges */
 .part,.lk,.cmd{border-radius:16px}
 .sign,.lplayer{border-radius:24px}
@@ -581,7 +590,7 @@ h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
   </nav>
   <div class="wrap herogrid">
     <div class="herotext">
-      <h1>Every client site, built on the same <em>street</em></h1>
+      <h1>Every client site, built on the same street</h1>
       <p class="lead">VibeCraft sets up the client's brand, project and AI skills, so every HubSpot site is built the leadstreet way.</p>
       <div class="ctas"><button class="cta" data-drive>Take a drive</button><a class="cta ghost" href="#what" data-to="what">How it works</a></div>
     </div>
