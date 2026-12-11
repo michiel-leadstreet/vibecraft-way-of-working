@@ -754,7 +754,9 @@ footer.band{padding-block:28px}
       return { x: d.left + d.width / 2 - box.left, y: d.top + d.height / 2 - box.top, r: n.getBoundingClientRect().right - box.left };
     });
     const r = 16;
-    let full = `M${pts[0].x} ${pts[0].y}`, kerbs = '';
+    const sb = (map.closest('.board') || map).getBoundingClientRect(), inL = box.left - sb.left + 20, outR = sb.right - box.right + 20;
+    const p0 = pts[0], pn = pts[pts.length - 1];
+    let full = `M${-inL} ${p0.y}H${p0.x}`, kerbs = `<path d="M${-inL} ${p0.y}H${p0.x}" stroke="${col[S[0].c]}" stroke-width="34"/>`;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i];
       let d;
@@ -768,6 +770,8 @@ footer.band{padding-block:28px}
       const open = c === 'o' || prev === 'o';
       kerbs += `<path d="M${a.x} ${a.y}${d}" stroke="${col[c]}" stroke-width="34"${open ? ' stroke-dasharray="16 10" stroke-linecap="butt"' : ''}/>`;
     }
+    full += `H${box.width + outR}`;
+    kerbs += `<path d="M${pn.x} ${pn.y}H${box.width + outR}" stroke="${col[S[S.length - 1].c]}" stroke-width="34"/>`;
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
     svg.innerHTML = `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${full}" stroke="#00000040" stroke-width="40" transform="translate(0 4)"/>${kerbs}<path d="${full}" stroke="#2b333c" stroke-width="24"/><path d="${full}" stroke="#ffffffcc" stroke-width="2" stroke-dasharray="10 10" stroke-linecap="butt"/></g><path id="full" d="${full}" fill="none" stroke="none"/><g id="train"><g class="carb"><rect x="-21" y="-9" width="42" height="18" rx="7" fill="#d02329" stroke="#fff" stroke-width="1.5"/><rect x="3" y="-6.5" width="8" height="13" rx="2.5" fill="#1e2c3d"/><rect x="-14" y="-6" width="6" height="12" rx="2" fill="#1e2c3d" opacity=".8"/><rect x="18" y="-7.5" width="3" height="4" rx="1" fill="#fde68a"/><rect x="18" y="3.5" width="3" height="4" rx="1" fill="#fde68a"/></g></g>`;
     const path = svg.querySelector('#full'), total = path.getTotalLength();
