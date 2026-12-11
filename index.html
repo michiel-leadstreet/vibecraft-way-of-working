@@ -567,6 +567,7 @@ h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
 .pnum{font-weight:700}
 .plt{font-weight:700;border-radius:8px}
 .finale h2+p{margin-top:24px}
+.cnote{display:inline-flex;gap:8px;align-items:center;background:#fef3c7;color:#231f20;border-radius:999px;padding:7px 14px;font-size:13px;box-shadow:0 6px 14px #0000004d}.cnote b{font-weight:700}
 @media(max-width:760px){h1,.hero h1{font-size:40px;line-height:44px}h2{font-size:36px;line-height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -1043,8 +1044,8 @@ h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
     [
       ['A brief per page', 'Each page is described in a short brief. The page builder skill picks the right module for each piece of content and fills in its fields.',
         () => LES['hubspot-page-builder'].slides[1][2]],
-      ['Built in HubSpot', 'Claude puts the page together and creates it in HubSpot through the HubSpot connector, as a draft. It is never published without someone\'s go-ahead.',
-        () => LES['hubspot-page-builder'].slides[4][2]],
+      ['Built in HubSpot', 'Claude puts the page together and creates it in HubSpot through the HubSpot connector, as a draft. It is never published without someone\'s go-ahead. Only one HubSpot connector can be active at a time, so Claude works in one HubSpot portal at a time.',
+        () => LES['hubspot-page-builder'].slides[4][2] + `<div style="position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center">${D('fly', 1.4, '<span class="cnote"><b>Good to know</b> One connector at a time, so one HubSpot portal at a time.</span>')}</div>`],
       ['Who builds the pages?', 'This is still open. It needs the module information, which only lives in the code today. That can be packaged as a skill, so people outside the code, such as the client, can build pages too.',
         `<div class="who3">${PERSON(.1, 'Designer', '#f5c842')}${PERSON(.3, 'Developer', '#e85558')}${PERSON(.5, 'Client', '#ffffff')}</div>${D('pop', 1, '<span class="qbig">?</span>')}${STICKY(1.4, 'To research', 'Can HubSpot\'s own AI, Breeze, build pages?', 'right:22px;bottom:18px', 'pink')}`]
     ],
